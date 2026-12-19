@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08070d">
+<title>A Little Universe Called Jana</title>
+<style>
+:root{--ink:#f9eff7;--muted:#c9b8c8;--rose:#ff8db7;--gold:#f4d69a;--night:#08070d;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--ink);font-family:var(--serif);overflow-x:hidden}
+button{font:inherit} .screen{min-height:100svh;position:relative;display:grid;place-items:center;padding:26px 20px;overflow:hidden}
+#intro{background:radial-gradient(ellipse at 50% 50%,#1a101c 0,#08070d 58%,#030307 100%);text-align:center}
+#intro:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:73px 73px;opacity:.18;animation:starDrift 35s linear infinite}
+@keyframes starDrift{to{background-position:73px 146px}}
+.intro-inner{position:relative;z-index:1;max-width:620px}.eyebrow{font:11px/1.4 system-ui;letter-spacing:.35em;text-transform:uppercase;color:#c6a9c4}
+#phrase{font-size:clamp(38px,10vw,76px);font-weight:400;letter-spacing:.02em;margin:28px 0 12px;min-height:1.25em;text-shadow:0 0 35px #e7a1cb55;opacity:0;transform:translateY(14px);transition:opacity 1s,transform 1s}
+#phrase.show{opacity:1;transform:none}.subline{font-size:15px;color:#cbbbc9;letter-spacing:.08em}
+.action{border:1px solid #e7b4d0aa;background:#1c1320;color:#ffe8f3;padding:13px 22px;border-radius:40px;margin-top:30px;cursor:pointer;box-shadow:0 0 26px #d66da533;transition:.25s}
+.action:active{transform:scale(.97)}.hint{font:11px system-ui;color:#a99aaa;margin-top:13px}
+.section-title{font-size:clamp(32px,8vw,58px);font-weight:400;text-align:center;margin:0 0 10px}.section-note{text-align:center;color:var(--muted);font:13px/1.7 system-ui;max-width:440px;margin:0 auto 25px}
+#bouquet{background:radial-gradient(ellipse at 50% 45%,#29172a,#09070d 68%);display:block;text-align:center;padding-top:60px}
+.bouquet-stage{height:min(65vh,620px);min-height:410px;position:relative;display:grid;place-items:center;overflow:hidden}
+#bouquetCanvas{width:100%;height:100%;max-width:650px;touch-action:manipulation}
+#bouquetCaption{font-size:clamp(19px,5vw,28px);font-style:italic;line-height:1.5;max-width:520px;margin:8px auto 0;color:#ffe0ed}
+#garden{background:linear-gradient(#f4a77d 0%,#d96d78 40%,#21172b 72%,#08070d 100%);display:block;padding:55px 0 0;min-height:100svh}
+.garden-head{position:relative;z-index:2;padding:0 20px;text-align:center;text-shadow:0 2px 20px #4a172d}
+.garden-head h2{font-size:clamp(34px,9vw,60px);font-weight:400;margin:0 0 8px}.garden-head p{font-size:14px;color:#fff1e9}
+#gardenCanvas{display:block;width:100%;height:72svh;min-height:480px;touch-action:pan-y;cursor:pointer}
+.garden-tip{text-align:center;color:#ffe8e4;font:12px system-ui;padding:0 20px 35px}
+#universe{background:radial-gradient(ellipse at 50% 65%,#28133b 0,#0a0818 48%,#03040b 100%);display:block;text-align:center;padding-top:65px}
+.universe-copy{position:relative;z-index:1;max-width:700px;margin:0 auto;padding:0 20px}
+#starfield{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto}
+.universe-copy h2{font-size:clamp(38px,10vw,76px);font-weight:400;margin:15px 0;color:#ffe7fa;text-shadow:0 0 30px #e69ce6}
+.universe-copy p{color:#d8c3df;line-height:1.8;font-size:16px}
+.scrapbook{background:linear-gradient(145deg,#201321,#0c0a13 70%);padding:65px 18px}
+.book-title{text-align:center;font-size:clamp(32px,8vw,52px);font-weight:400;margin:0 0 8px}
+.book-sub{text-align:center;color:#cbb8c8;font:13px system-ui;margin:0 auto 30px}
+.photo-grid{max-width:850px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.polaroid{background:#f7eee8;color:#42313b;padding:10px 10px 17px;box-shadow:0 12px 30px #0007;transform:rotate(var(--tilt));transition:transform .35s,box-shadow .35s;cursor:pointer}
+.polaroid:nth-child(3n){--tilt:2.3deg}.polaroid:nth-child(3n+1){--tilt:-2deg}.polaroid:nth-child(3n+2){--tilt:1deg}
+.polaroid:active{transform:scale(1.035) rotate(0);box-shadow:0 16px 36px #0009}
+.polaroid img{width:100%;height:clamp(160px,48vw,320px);object-fit:cover;display:block;background:#d9c8c8}
+.polaroid p{font-size:15px;text-align:center;margin:12px 2px 0;font-style:italic}
+.letters{background:radial-gradient(ellipse at 50% 20%,#2b1930,#0b0910 68%);padding:65px 18px}
+.letter-wrap{max-width:620px;margin:26px auto 0;display:grid;gap:13px}
+.envelope{width:100%;text-align:left;border:1px solid #d9a9c955;border-radius:16px;padding:17px 18px;background:linear-gradient(135deg,#241728,#17111e);color:#ffecf5;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.envelope small{display:block;color:#c9b6c9;font:12px system-ui;margin-top:5px}
+.letter-body{display:none;padding:18px 19px;background:#f8eee7;color:#513c49;border-radius:0 0 14px 14px;font-size:17px;line-height:1.75;margin-top:-13px}
+.envelope.open{border-radius:16px 16px 0 0;background:#39243a}.envelope.open+.letter-body{display:block}
+.final{min-height:90svh;text-align:center;background:radial-gradient(ellipse at 50% 50%,#24132b,#07060c 68%);padding:65px 24px}
+.final h2{font-size:clamp(38px,10vw,68px);font-weight:400}.final p{max-width:620px;margin:20px auto;color:#e5d3e3;font-size:18px;line-height:1.85}
+footer{text-align:center;padding:20px;color:#8e7b8c;font:11px system-ui;background:#07060b}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#fff1f7;color:#4b3040;padding:10px 16px;border-radius:24px;font:13px system-ui;opacity:0;pointer-events:none;transition:.3s;z-index:10}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:700px){.photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.screen{padding-left:40px;padding-right:40px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="screen" id="intro">
+ <div class="intro-inner">
+  <div class="eyebrow">a little something made for you</div>
+  <h1 id="phrase">my sweetheart</h1>
+  <div class="subline">one little universe, just for Jana</div>
+  <button class="action" id="start">Begin our little universe</button>
+  <div class="hint">Best experienced with sound on ♡</div>
+ </div>
+</section>
+
+<section class="screen" id="bouquet">
+ <div>
+  <h2 class="section-title">A bouquet that bloomed just for you</h2>
+  <p class="section-note">A little recreation of the digital flowers from your video. Tap the bouquet and watch it shimmer.</p>
+  <div class="bouquet-stage"><canvas id="bouquetCanvas" aria-label="Interactive animated bouquet"></canvas></div>
+  <p id="bouquetCaption">Nahhhh… I don't think one bouquet will be enough for my cutie.</p>
+  <button class="action" onclick="document.querySelector('#garden').scrollIntoView({behavior:'smooth'})">There's a garden waiting for you</button>
+ </div>
+</section>
+
+<section id="garden">
+ <div class="garden-head">
+  <div class="eyebrow">a place that never runs out of flowers</div>
+  <h2>She loves flowers…</h2>
+  <p>so I asked for a garden that never ends.</p>
+ </div>
+ <canvas id="gardenCanvas" aria-label="Tap individual flowers to make them bloom and reveal notes"></canvas>
+ <div class="garden-tip">Tap a flower to make it bloom · Move your finger to stir the petals</div>
+</section>
+
+<section class="screen" id="universe">
+ <canvas id="starfield"></canvas>
+ <div class="universe-copy">
+  <div class="eyebrow">and beyond every garden…</div>
+  <h2>MY UNIVERSE, JANAA</h2>
+  <p>If I could put a star each time you crossed my mind, the cosmos would be jealous of the galaxy I'd made.</p>
+  <button class="action" onclick="document.querySelector('#scrapbook').scrollIntoView({behavior:'smooth'})">Explore our scrapbook</button>
+ </div>
+</section>
+
+<section class="scrapbook" id="scrapbook">
+ <h2 class="book-title">Our little scrapbook</h2>
+ <p class="book-sub">A few moments I never want to forget · tap a picture</p>
+ <div class="photo-grid">
+  <div class="polaroid"><img src="assets/jana-1.jpg" alt="Jana holding a flower"><p>“A flower, and the girl who makes everything bloom.”</p></div>
+  <div class="polaroid"><img src="assets/jana-2.jpg" alt="A favourite Jana selfie"><p>“A little moment I wish I could keep forever.”</p></div>
+  <div class="polaroid"><img src="assets/jana-3.jpg" alt="A playful Jana selfie"><p>“Even the camera got lucky that day.”</p></div>
+  <div class="polaroid"><img src="assets/jana-4.jpg" alt="Jana in a yellow outfit"><p>“A memory dressed in sunshine.”</p></div>
+  <div class="polaroid"><img src="assets/jana-5.jpg" alt="Jana smiling"><p>“My favourite sound is still your laugh.”</p></div>
+  <div class="polaroid"><img src="assets/jana-6.jpg" alt="A Jana portrait"><p>“Some pictures feel like a warm little pause.”</p></div>
+  <div class="polaroid"><img src="assets/jana-7.jpg" alt="Another favourite Jana selfie"><p>“I wish you could see yourself from my eyes.”</p></div>
+ </div>
+</section>
+
+<section class="letters" id="letters">
+ <h2 class="book-title">Open this when you need your Jaani</h2>
+ <p class="book-sub">Little letters for the days that need a little extra gentleness.</p>
+ <div class="letter-wrap">
+  <div><button class="envelope"><span>♡ When today feels heavy<small>Open whenever you need a softer moment</small></span><b>＋</b></button><div class="letter-body">Janaa, you don't have to solve everything today. Take it one little thing at a time. You don't have to pretend you're okay, and you never have to find perfect words before talking to me. Whatever is happening, your Jaani is here to listen, to understand, and to remind you that you don't have to carry every difficult day alone.</div></div>
+  <div><button class="envelope"><span>✉ When you need reassurance<small>A reminder that a hard day changes nothing</small></span><b>＋</b></button><div class="letter-body">A difficult day doesn't make you difficult to love. A quiet day doesn't make you any less precious. You never need to earn care by being cheerful or having everything figured out. I care about the real you, on the bright days and the messy ones too.</div></div>
+  <div><button class="envelope"><span>☾ When you miss me<small>A little note across the distance</small></span><b>＋</b></button><div class="letter-body">Different skies, different places, and a whole lot of distance — but there are still little moments in my day that make me think of you. I hope you look up at the night sky and remember that somewhere beneath it, someone is wishing you a peaceful day and a reason to smile.</div></div>
+  <div><button class="envelope"><span>✧ When you need a smile<small>A tiny dose of Jaani nonsense</small></span><b>＋</b></button><div class="letter-body">Excuse me, miss. Your favourite person would like to file a formal request for that sweetest laugh of yours. No pressure, obviously. But the universe has reported a shortage of Jana giggles and I have been asked to investigate.</div></div>
+ </div>
+</section>
+
+<section class="final">
+ <div class="eyebrow">one last thing, my love</div>
+ <h2>My universe is brighter with you in it.</h2>
+ <p>I cannot promise that every day will be easy, but I hope you never have to question whether you have someone who cares. Whatever the problem is, whatever tomorrow brings, your Jaani is here — to listen, to cheer you on, and to remind you that you matter.</p>
+ <p><i>“I hope the thread of your fate is tied to mine.”</i></p>
+ <p>Always cheering for you. Always believing in you. Always your Jaani. ♡</p>
+</section>
+<footer>Made with care, for Jana · a little universe of our own</footer>
+<div id="toast"></div>
+<audio id="openingAudio" src="assets/opening-audio.m4a" preload="auto"></audio>
+<script>
+const $=s=>document.querySelector(s);
+const audio=$('#openingAudio');
+const phrases=['my sweetheart','my person','my sunshine','my universe','my forever'];
+let started=false,phraseTimer;
+$('#start').addEventListener('click',()=>{
+ if(started)return;started=true;$('#start').textContent='Playing…';
+ audio.play().catch(()=>{$('#start').textContent='Tap to start the sound';started=false;});
+ let i=0;$('#phrase').classList.add('show');
+ phraseTimer=setInterval(()=>{i++;if(i>=phrases.length){clearInterval(phraseTimer);$('#start').textContent='Enter the bouquet';setTimeout(()=>$('#bouquet').scrollIntoView({behavior:'smooth'}),900);return;}
+ $('#phrase').classList.remove('show');setTimeout(()=>{$('#phrase').textContent=phrases[i];$('#phrase').classList.add('show')},450);
+ },1450);
+});
+document.querySelectorAll('.envelope').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('open');b.querySelector('b').textContent=b.classList.contains('open')?'−':'＋'}));
+const toast=$('#toast');let toastTimer;
+function showToast(t){toast.textContent=t;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2100)}
+document.querySelectorAll('.polaroid').forEach((p,i)=>p.addEventListener('click',()=>showToast(['A little flower memory ♡','A moment worth keeping ♡','A playful little memory ♡','Sunshine in a photograph ♡','That smile again ♡','A lovely little moment ♡','I wish you could see yourself from my eyes ♡'][i])));
+
+// Bouquet canvas: layered stylised lilies and roses, particles and touch sparkle.
+const bc=$('#bouquetCanvas'),bx=bc.getContext('2d');let bw,bh,bloom=0,burst=[];
+function resizeBouquet(){let r=bc.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);bw=r.width;bh=r.height;bc.width=bw*d;bc.height=bh*d;bx.setTransform(d,0,0,d,0,0)}
+function petal(ctx,x,y,rx,ry,rot,color){ctx.save();ctx.translate(x,y);ctx.rotate(rot);let g=ctx.createRadialGradient(0,-ry*.35,1,0,0,ry);g.addColorStop(0,'#fff2fa');g.addColorStop(.38,color);g.addColorStop(1,'#9e3d70');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.fill();ctx.restore()}
+function flower(ctx,x,y,size,type,phase){ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(phase)*.025);let petals=type==='lily'?6:22;for(let j=0;j<petals;j++){let a=j*Math.PI*2/petals;petal(ctx,Math.cos(a)*size*.42,Math.sin(a)*size*.42,size*(type==='lily'?.25:.20),size*(type==='lily'?.62:.38),a+(type==='lily'?0:0.1),type==='lily'?(j%2?'#f78bb6':'#ffb4cf'):(j%2?'#df6c9d':'#f4a0c2'))}ctx.fillStyle='#f5d36c';ctx.beginPath();ctx.arc(0,0,size*.15,0,7);ctx.fill();ctx.restore()}
+function drawBouquet(t){bx.clearRect(0,0,bw,bh);let cx=bw/2,base=bh*.86,scale=Math.min(bw/380,1.2);bx.save();bx.translate(cx,0);bx.scale(scale,scale);let flowers=[[-105,.43,50,'lily'],[-58,.34,40,'rose'],[0,.28,54,'lily'],[58,.36,42,'rose'],[106,.46,48,'lily'],[-25,.52,48,'rose'],[42,.53,50,'lily'],[-83,.57,37,'rose'],[88,.59,38,'rose']];let reveal=Math.min(1,bloom);
+ // stems
+ bx.lineCap='round';flowers.forEach(([x,yy,s,ty],i)=>{let y=bh*.7*yy+bh*.12;bx.strokeStyle='#55784b';bx.lineWidth=4;bx.beginPath();bx.moveTo(x*.45,base);bx.quadraticCurveTo(x*.5,base-100,x,y+15);bx.stroke();});
+ // wrapping cone
+ bx.fillStyle='#a64e7b';bx.beginPath();bx.moveTo(-145,base-100);bx.lineTo(145,base-100);bx.lineTo(38,base+25);bx.lineTo(-38,base+25);bx.closePath();bx.fill();
+ bx.fillStyle='#d783a7';bx.beginPath();bx.moveTo(-145,base-100);bx.lineTo(-38,base+25);bx.lineTo(-90,base-4);bx.closePath();bx.fill();
+ bx.fillStyle='#e9a8c2';bx.fillRect(-34,base+18,68,12);bx.beginPath();bx.moveTo(-34,base+24);bx.lineTo(-75,base+56);bx.lineTo(-66,base+12);bx.closePath();bx.fill();bx.beginPath();bx.moveTo(34,base+24);bx.lineTo(75,base+56);bx.lineTo(66,base+12);bx.closePath();bx.fill();
+ flowers.forEach(([x,yy,s,ty],i)=>{let y=bh*.7*yy+bh*.12;let p=Math.min(1,Math.max(0,(reveal*1.25-i*.055)));bx.globalAlpha=p;flower(bx,x,y,s,ty,t*.001+i);});bx.restore();
+ burst.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;p.life-=.012;bx.globalAlpha=Math.max(0,p.life);bx.fillStyle=p.c;bx.beginPath();bx.arc(p.x,p.y,p.r,0,7);bx.fill()});burst=burst.filter(p=>p.life>0);bx.globalAlpha=1;
+}
+function bouquetLoop(t){bloom=Math.min(1,bloom+.003);drawBouquet(t);requestAnimationFrame(bouquetLoop)}
+bc.addEventListener('pointerdown',e=>{let r=bc.getBoundingClientRect();for(let i=0;i<48;i++)burst.push({x:e.clientX-r.left,y:e.clientY-r.top,vx:(Math.random()-.5)*3,vy:(Math.random()-.5)*3,r:1+Math.random()*3,life:1,c:['#ffd7eb','#f8b7d2','#fff0ad'][i%3]});bloom=1;showToast('A little more bloom, just for you ♡')});
+
+// Garden canvas: individual flowers are interactive, with wind, fireflies and petals.
+const gc=$('#gardenCanvas'),gx=gc.getContext('2d');let gw,gh,flowers=[],gardenT=0,mouse={x:-999,y:-999},petals=[];
+function resizeGarden(){let r=gc.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);gw=r.width;gh=r.height;gc.width=gw*d;gc.height=gh*d;gx.setTransform(d,0,0,d,0,0);flowers=[];for(let i=0;i<240;i++){let depth=Math.random(),x=Math.random()*gw,y=gh*(.35+depth*.7);flowers.push({x,y,s:3+depth*15,depth,hue:[340,5,18,42,315,285,355][i%7]+Math.random()*18,phase:Math.random()*7,open:Math.random()*.4,kind:i%5===0?'daisy':'rose'})}}
+function drawGarden(t){gardenT=t;gx.clearRect(0,0,gw,gh);let sky=gx.createLinearGradient(0,0,0,gh);sky.addColorStop(0,'#f69a82');sky.addColorStop(.48,'#b95878');sky.addColorStop(1,'#191326');gx.fillStyle=sky;gx.fillRect(0,0,gw,gh);
+ // distant hills and flower carpet
+ gx.fillStyle='#4a2942';gx.beginPath();gx.moveTo(0,gh*.53);gx.quadraticCurveTo(gw*.5,gh*.43,gw,gh*.54);gx.lineTo(gw,gh);gx.lineTo(0,gh);gx.fill();
+ // soft horizon glow
+ let glow=gx.createRadialGradient(gw*.5,gh*.46,2,gw*.5,gh*.46,gw*.6);glow.addColorStop(0,'#ffd1a355');glow.addColorStop(1,'#ffd1a300');gx.fillStyle=glow;gx.fillRect(0,0,gw,gh);
+ flowers.sort((a,b)=>a.depth-b.depth).forEach((f,i)=>{let wind=Math.sin(t*.0008+f.phase)*2.2,near=Math.hypot(f.x-mouse.x,f.y-mouse.y);let sway=wind+(near<85?(f.x-mouse.x)*.035:0);let x=f.x+sway,y=f.y;gx.strokeStyle=f.depth>.5?'#294d39':'#416046';gx.lineWidth=Math.max(1,f.depth*2);gx.beginPath();gx.moveTo(x,y+f.s*.9);gx.quadraticCurveTo(x+sway*2,y+f.s*.1,x+sway,y-f.s*.7);gx.stroke();let rr=f.s*(.7+f.open*.5);gx.save();gx.translate(x+sway,y);gx.rotate(sway*.04);for(let k=0;k<7;k++){let a=k*Math.PI*2/7;gx.fillStyle=`hsla(${f.hue},78%,${f.depth>.5?62:70}%,.94)`;gx.beginPath();gx.ellipse(Math.cos(a)*rr*.52,Math.sin(a)*rr*.52,rr*.32,rr*.62,a,0,7);gx.fill()}gx.fillStyle='#f5d477';gx.beginPath();gx.arc(0,0,Math.max(1,rr*.18),0,7);gx.fill();if(f.open>.5){gx.shadowColor='#fff1b7';gx.shadowBlur=14;gx.strokeStyle='#fff3d8';gx.beginPath();gx.arc(0,0,rr*1.3,0,7);gx.stroke()}gx.restore();f.open*=.996;});
+ // fireflies
+ for(let i=0;i<34;i++){let x=(i*97+t*.012*(i%2?1:-1))%gw,y=gh*.42+(i*53)%Math.max(1,gh*.55),a=.3+.7*Math.abs(Math.sin(t*.002+i));gx.fillStyle=`rgba(255,231,173,${a*.7})`;gx.beginPath();gx.arc(x,y,1+a*1.3,0,7);gx.fill()}
+ petals.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.015;p.life-=.012;gx.globalAlpha=Math.max(0,p.life);gx.fillStyle='#ffd0e1';gx.beginPath();gx.ellipse(p.x,p.y,3,6,p.rot,0,7);gx.fill()});petals=petals.filter(p=>p.life>0);gx.globalAlpha=1;
+}
+function gardenLoop(t){drawGarden(t);requestAnimationFrame(gardenLoop)}
+function bloomAt(e){let r=gc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,best=null,dist=Infinity;flowers.forEach(f=>{let d=Math.hypot(f.x-x,f.y-y);if(d<dist){dist=d;best=f}});if(best&&dist<Math.max(48,best.s*3)){best.open=1;for(let i=0;i<15;i++)petals.push({x:best.x,y:best.y,vx:(Math.random()-.5)*2.7,vy:-Math.random()*2,rot:Math.random()*7,life:1});showToast('A flower opened just for you ♡')}else{for(let i=0;i<10;i++)petals.push({x,y,vx:(Math.random()-.5)*2,vy:-Math.random()*2,rot:Math.random()*7,life:1})}}
+gc.addEventListener('pointerdown',bloomAt);gc.addEventListener('pointermove',e=>{let r=gc.getBoundingClientRect();mouse={x:e.clientX-r.left,y:e.clientY-r.top}});
+const sc=$('#starfield'),sx=sc.getContext('2d');let stars=[];
+function resizeStars(){let r=sc.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);sc.width=r.width*d;sc.height=r.height*d;sx.setTransform(d,0,0,d,0,0);stars=Array.from({length:170},()=>({x:Math.random()*r.width,y:Math.random()*r.height,r:.4+Math.random()*1.6,p:Math.random()*7}))}
+function starLoop(t){let r=sc.getBoundingClientRect();sx.clearRect(0,0,r.width,r.height);stars.forEach(s=>{let a=.35+.65*Math.abs(Math.sin(t*.001+s.p));sx.fillStyle=`rgba(255,238,255,${a})`;sx.beginPath();sx.arc(s.x,s.y,s.r,0,7);sx.fill()});requestAnimationFrame(starLoop)}
+function resizeAll(){resizeBouquet();resizeGarden();resizeStars()}
+window.addEventListener('resize',resizeAll);resizeAll();requestAnimationFrame(bouquetLoop);requestAnimationFrame(gardenLoop);requestAnimationFrame(starLoop);
+</script>
+</body></html>
